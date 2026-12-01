@@ -132,8 +132,8 @@ return {
             },
         },
         keys = {
-            { "<leader>gh", ":Gitsigns preview_hunk<CR>", desc = "[g]it [h]unk preview" },
-            { "<leader>gH", ":Gitsigns preview_hunk_inline<CR>", desc = "[G]it [H]unk preview inline" },
+            { "<leader>gh", preview_hunk, desc = "[g]it [h]unk preview" },
+            { "<leader>gH", preview_hunk_inline, desc = "[G]it [H]unk preview inline" },
             { "<leader>gd", ":Gitsigns diffthis<CR>", desc = "[g]it [d]iff" },
             { "<leader>gn", ":Gitsigns nav_hunk next<CR>", desc = "[g]it [n]ext hunk" },
             { "<leader>gp", ":Gitsigns nav_hunk prev<CR>", desc = "[g]it [p]revious hunk" },

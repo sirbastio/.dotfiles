@@ -22,8 +22,11 @@
   - When: By default only when asked or needed.
   - How: Only commit changes you made. Preserve existing uncommitted changes.
 
-- Pushing, PRs & Merging: Ask.
-  - Except a skill I started that says to push or open a PR: that's my go-ahead, so do it without asking.
+- Pushing & PRs
+  - Before PR: By default, ask.
+  - After PR: Go ahead.
+
+- Merging: Never.
 
 - Branches
   - Creating: Ask.

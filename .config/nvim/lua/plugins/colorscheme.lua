@@ -114,6 +114,12 @@ return {
                         GitSignsAddPreview = { bg = colors.diff_add },
                         GitSignsDeletePreview = { bg = colors.diff_delete },
                         GitSignsDeleteVirtLn = { bg = colors.diff_delete },
+                        -- changed words as delta (and so lazygit) shows them: a deeper red or green, no
+                        -- foreground so the syntax colors show through. see minus/plus-emph-style in git/config
+                        GitSignsDeleteInline = { bg = "#5f2022" },
+                        GitSignsDeleteVirtLnInline = { bg = "#5f2022" },
+                        GitSignsAddInline = { bg = "#164023" },
+                        GitSignsChangeInline = { bg = "#164023" },
                     }
                 end
 

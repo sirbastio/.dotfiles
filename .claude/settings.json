@@ -25,7 +25,7 @@
     ],
     "defaultMode": "auto"
   },
-  "model": "opus[1m]",
+  "model": "opus",
   "hooks": {
     "SessionStart": [
       {
@@ -52,14 +52,19 @@
       }
     }
   },
+  "viewMode": "focus",
   "modelSettings": {
     "claude-opus-5-5": {
-      "effortLevel": "medium"
+      "effortLevel": "high"
+    },
+    "claude-fable-5-2": {
+      "effortLevel": "high"
     }
   },
   "autoMemoryEnabled": false,
   "theme": "dark",
   "editorMode": "normal",
+  "verbose": false,
   "remoteControlAtStartup": true,
   "agentPushNotifEnabled": true
 }

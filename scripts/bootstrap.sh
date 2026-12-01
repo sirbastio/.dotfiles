@@ -203,10 +203,15 @@ stow_dotfiles() {
   log "Creating ~/.claude"
   mkdir -p "$HOME/.claude"
 
-  # And for ~/.codex, ~/.agents, and ~/.gemini: Codex and Gemini/Antigravity
-  # keep credentials and state there, and agents install skills into ~/.agents.
-  log "Creating ~/.codex, ~/.agents, and ~/.gemini/config"
-  mkdir -p "$HOME/.codex/rules" "$HOME/.agents" "$HOME/.gemini/config"
+  # And for ~/.codex, ~/.agents/skills, and ~/.gemini: Codex and Gemini/Antigravity
+  # keep credentials and state there, and other tools install their own skills
+  # into ~/.agents/skills next to the ones linked from this repo.
+  log "Creating ~/.codex, ~/.agents/skills, and ~/.gemini/config"
+  mkdir -p "$HOME/.codex/rules" "$HOME/.agents/skills" "$HOME/.gemini/config"
+
+  # And for ~/.vim: Vim keeps undo history in ~/.vim/undo.
+  log "Creating ~/.vim"
+  mkdir -p "$HOME/.vim"
 
   log "Linking dotfiles with stow"
   # --restow also prunes links to files that have been removed from the repo

@@ -30,6 +30,9 @@
 > [!IMPORTANT]
 > This is a personal setup. If for you stumble across this and wish to use it please read the bootstrap script and fork the repo. If you wish to not use brew use the `--skip-brew` flag. You can find the package manifest in [`Brewfile`](./Brewfile)
 
+> [!NOTE]
+> On macOS, sign in to the App Store before running the bootstrap. The Brewfile installs App Store apps with `mas`, and those installs fail without a signed-in account.
+
 ### SSH
 
 ```bash
@@ -61,7 +64,7 @@ start bootstrap
       ├── install everything in the Brewfile
       ├── install Zinit
       ├── install Node.js LTS with fnm
-      ├── create ~/.ssh, then link configs with GNU Stow
+      ├── create ~/.ssh and other state folders, then link configs with GNU Stow
       ├── install TPM and configured tmux plugins
       ├── point Hammerspoon at ~/.config/hammerspoon (macOS)
       ├── build the bat theme cache (used by bat and delta)
