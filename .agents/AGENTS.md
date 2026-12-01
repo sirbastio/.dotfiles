@@ -13,7 +13,7 @@
 
 ## Terminal
 
-- Run dev servers in a Rex tab or split so I can see them.
+- Run dev servers in an interactive terminal so I can see them.
 - Cap Jest `--maxWorkers=2` locally.
 
 ## Git
@@ -29,12 +29,12 @@
 - Merging: Never.
 
 - Branches
-  - Creating: Ask.
+  - Creating: Only when starting new work, ask otherwise.
   - Switching: Only when creating a new branch for work, ask otherwise.
   - Deleting: Local and merged, go ahead. Unmerged or remote, ask.
 
 - Worktrees
-  - Creating: Go ahead.
+  - Creating: Go ahead, name the worktree appropriately.
   - When: Parallel work that will write code.
   - How: Each worktree gets its own branch.
   - On Finish: Tell me the branch.

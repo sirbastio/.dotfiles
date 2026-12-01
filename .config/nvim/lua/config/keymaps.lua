@@ -62,7 +62,8 @@ for key, direction in pairs({ h = "left", j = "down", k = "up", l = "right" }) d
         end
         if vim.env.TMUX then
             vim.system({ vim.fn.expand("~/.config/tmux/navigate.sh"), direction })
-        elseif vim.env.REX_SESSION then
+        -- Rex sets REX_BLOCK in every pane; REX_SESSION is only set by hand.
+        elseif vim.env.REX_BLOCK or vim.env.REX_SESSION then
             vim.system({ "rex", "do", "navigate", "direction=" .. direction })
         else
             vim.system({ "hs", "-q", "-c", "navigateWindow('" .. direction .. "')" })
