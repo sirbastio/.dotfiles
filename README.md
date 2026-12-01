@@ -62,6 +62,7 @@ start bootstrap
       ├── create XDG directories
       ├── run the official Homebrew installer
       ├── install everything in the Brewfile
+      ├── select Xcode and accept its license, if it's installed (macOS)
       ├── install Zinit
       ├── install Node.js LTS with fnm
       ├── create ~/.ssh and other state folders, then link configs with GNU Stow

@@ -120,8 +120,63 @@ install_brew_bundle() {
 
   install_homebrew
 
+  # On a rerun, Xcode may already be installed with its license unaccepted,
+  # and Homebrew refuses to run until it is.
+  configure_xcode
+
   log "Installing Brewfile dependencies"
-  brew bundle --file="$BREWFILE"
+  if ! brew bundle --file="$BREWFILE"; then
+    # On a first run, mas installs Xcode partway through the bundle.
+    warn "brew bundle failed. Setting up Xcode in case it caused this, then retrying once."
+    configure_xcode
+    brew bundle --file="$BREWFILE"
+  fi
+
+  configure_xcode
+}
+
+configure_xcode() {
+  local xcode_dir="/Applications/Xcode.app/Contents/Developer"
+  local needs_select=0
+  local needs_first_launch=0
+
+  if [[ "$(uname -s)" != "Darwin" || ! -d "$xcode_dir" ]]; then
+    return 0
+  fi
+
+  # Xcode from the App Store leaves the Command Line Tools as the active
+  # developer directory, so cocoapods, axe and simctl can't find Xcode.
+  if [[ "$(xcode-select -p 2>/dev/null)" != "$xcode_dir" ]]; then
+    needs_select=1
+  fi
+
+  # Until the license is accepted, Homebrew and the Xcode tools refuse to run.
+  if ! DEVELOPER_DIR="$xcode_dir" xcodebuild -license check >/dev/null 2>&1 ||
+    ! DEVELOPER_DIR="$xcode_dir" xcodebuild -checkFirstLaunchStatus >/dev/null 2>&1; then
+    needs_first_launch=1
+  fi
+
+  if [[ "$needs_select" == "0" && "$needs_first_launch" == "0" ]]; then
+    return 0
+  fi
+
+  if ! confirm "Select Xcode, accept its license and install its first-launch components? This needs sudo."; then
+    warn "Skipping Xcode setup. To do it later, run:"
+    warn "  sudo xcode-select --switch $xcode_dir"
+    warn "  sudo xcodebuild -runFirstLaunch"
+    return 0
+  fi
+
+  if [[ "$needs_select" == "1" ]]; then
+    log "Selecting Xcode as the active developer directory"
+    sudo xcode-select --switch "$xcode_dir"
+  fi
+
+  if [[ "$needs_first_launch" == "1" ]]; then
+    # -runFirstLaunch accepts the license and installs Xcode's system packages.
+    log "Accepting the Xcode license and installing its first-launch components"
+    sudo xcodebuild -runFirstLaunch
+  fi
 }
 
 install_zinit() {
