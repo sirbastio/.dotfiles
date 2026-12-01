@@ -206,13 +206,37 @@ install_node() {
 
   if grep -q "default" <<<"$(fnm list)"; then
     log "Node.js already installed with fnm"
+  else
+    # Mason needs npm to install the JS/TS language servers, prettier and cspell.
+    log "Installing Node.js LTS with fnm"
+    fnm install --lts
+    fnm default lts-latest
+  fi
+
+  install_npm_globals
+}
+
+# Each fnm Node version keeps its own globals, so rerun this after switching
+# the default version.
+NPM_GLOBALS=(typescript typescript-language-server)
+
+install_npm_globals() {
+  local missing=()
+  local pkg
+
+  for pkg in "${NPM_GLOBALS[@]}"; do
+    if ! fnm exec --using=default npm ls -g --depth=0 "$pkg" >/dev/null 2>&1; then
+      missing+=("$pkg")
+    fi
+  done
+
+  if [[ ${#missing[@]} -eq 0 ]]; then
+    log "Global npm packages already installed"
     return 0
   fi
 
-  # Mason needs npm to install the JS/TS language servers, prettier and cspell.
-  log "Installing Node.js LTS with fnm"
-  fnm install --lts
-  fnm default lts-latest
+  log "Installing global npm packages: ${missing[*]}"
+  fnm exec --using=default npm install -g "${missing[@]}"
 }
 
 install_tpm() {

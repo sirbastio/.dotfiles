@@ -64,7 +64,7 @@ start bootstrap
       ├── install everything in the Brewfile
       ├── select Xcode and accept its license, if it's installed (macOS)
       ├── install Zinit
-      ├── install Node.js LTS with fnm
+      ├── install Node.js LTS with fnm, plus global npm packages
       ├── create ~/.ssh and other state folders, then link configs with GNU Stow
       ├── install TPM and configured tmux plugins
       ├── point Hammerspoon at ~/.config/hammerspoon (macOS)
@@ -77,7 +77,7 @@ start bootstrap
 | `--yes` | Accept the bootstrap confirmation; Homebrew may still prompt |
 | `--skip-brew` | Skip Homebrew installation and `brew bundle` |
 | `--skip-zinit` | Skip the Zinit plugin manager |
-| `--skip-node` | Skip installing Node.js LTS with fnm |
+| `--skip-node` | Skip installing Node.js LTS and global npm packages |
 | `--skip-tpm` | Skip Tmux Plugin Manager and tmux plugins |
 | `--skip-stow` | Skip linking dotfiles into `$HOME` |
 | `--help` | Show all available options |
