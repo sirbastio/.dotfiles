@@ -58,4 +58,23 @@ o.spellfile = vim.fn.stdpath("config") .. "/spell/en.utf-8.add"
 
 -- Over SSH, use the local terminal's clipboard through OSC 52 (via tmux when inside it). Forced so a
 -- clipboard tool on the server, like win32yank on WSL, doesn't send copies to the server's clipboard.
-if vim.env.SSH_TTY then vim.g.clipboard = vim.env.TMUX and "tmux" or "osc52" end
+if vim.env.SSH_TTY then
+    vim.g.clipboard = vim.env.TMUX and "tmux" or "osc52"
+elseif vim.env.TERM_PROGRAM == "rex" and vim.fn.has("mac") == 1 then
+    -- In Rex, a pane may be shown by a client on another machine (a Rex host), so also send copies
+    -- through OSC 52: Rex puts them on the clipboard of the machine you are looking from. pbcopy keeps
+    -- this Mac's clipboard in step, so `p` right after a yank pastes it either way.
+    local osc52 = require("vim.ui.clipboard.osc52")
+    local function copy(reg)
+        local send = osc52.copy(reg)
+        return function(lines, regtype)
+            send(lines, regtype)
+            vim.fn.system("pbcopy", table.concat(lines, "\n"))
+        end
+    end
+    vim.g.clipboard = {
+        name = "rex",
+        copy = { ["+"] = copy("+"), ["*"] = copy("*") },
+        paste = { ["+"] = "pbpaste", ["*"] = "pbpaste" },
+    }
+end
