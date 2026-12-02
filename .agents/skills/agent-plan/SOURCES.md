@@ -29,5 +29,6 @@ The steps of `SKILL.md` in order, and the source of each idea.
 | | Publish it as an issue | Matt: `to-spec`. Phillipe chose issues |
 | | No tracker: a file, deleted when the work lands | poteto: "Multi-phase plan" playbook |
 | | Offer to split work too big for one session | Matt: `to-tickets`. Claude linked the two skills |
+| | Otherwise ask whether to build, and on yes follow Build | Phillipe (asked for after a session where "build it" after a plan was built without the Build skill) |
 
-Step 1 is an exit when Scope stops at "small and obvious": no plan is written. Step 3 is the other: on to the Split skill, when the work is big.
+Step 1 is an exit when Scope stops at "small and obvious": no plan is written. Step 3 is the other: on to the Split skill, when the work is big, or on to the Build skill.

@@ -33,3 +33,5 @@ Put it in the reply, in the project's own terms. Describe behaviour and decision
   - The file is deleted when the work lands.
 
 If the work won't fit in one session, also ask whether to split it into issues, and on yes follow `../split/SKILL.md`.
+
+Otherwise, ask with the question pop-up whether to build it, and on yes follow `../agent-build/SKILL.md`.
