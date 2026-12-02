@@ -13,6 +13,7 @@ The steps of `SKILL.md` in order, and the source of each idea.
 | Opening line | Every rule is a default, the project's rules win, a missing step is skipped | Phillipe |
 | 1. Read the plan | Read the plan or issue and say its title | Matt: `implement` |
 | | With no plan, go to Plan first | Phillipe |
+| | A diagnosis is a plan, and a bug with an unknown cause goes to Diagnose first | Phillipe agreed to the split. Matt: `diagnosing-bugs`. poteto: "Bug fix" playbook |
 | | If Plan stops at "small and obvious", build without one | Claude, following Plan's own exit |
 | | Its acceptance checks are the finish line | Phillipe. poteto: "Multi-phase plan" playbook |
 | | A branch that already has commits for the plan: read them and carry on, don't redo what landed | poteto: "Session pickup" playbook. Loose: hers reads the earlier session's transcript too. Matt's `handoff` writes a note for the next session instead |
@@ -95,7 +96,7 @@ Left out, and why:
 | Use the glossary's terms for names in code and tests | Matt: `tdd` | Left to the agent |
 | Shape the types so a wrong state can't be written | poteto: `principle-type-system-discipline`, `principle-model-the-domain` | Left to the agent |
 | Do a run of the same edit with a script | poteto: `principle-build-the-lever` (summary only, not read in full) | Left to the agent |
-| Bug: read the real state instead of guessing, and revert what didn't fix it | poteto: "Bug fix" playbook | Left to the agent |
+| Bug: read the real state instead of guessing, and revert what didn't fix it | poteto: "Bug fix" playbook | Now in Diagnose, step 4 |
 | Grade review findings as critical, warning or note | Cursor's team kit: `review-and-ship` | The build fixes what is found, it doesn't report it |
 | Regroup commits in dependency order before review | Cursor's team kit: `make-pr-easy-to-review` | Each unit is already its own commit |
 

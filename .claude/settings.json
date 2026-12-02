@@ -25,7 +25,6 @@
     ],
     "defaultMode": "auto"
   },
-  "model": "opus",
   "hooks": {
     "SessionStart": [
       {
@@ -53,6 +52,7 @@
     }
   },
   "viewMode": "focus",
+  "spinnerTipsEnabled": false,
   "modelSettings": {
     "claude-opus-5-5": {
       "effortLevel": "medium"

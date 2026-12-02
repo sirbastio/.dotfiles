@@ -11,8 +11,10 @@ Every rule here is a default. The project's own rules win, and a step the projec
 ## 1. Read the plan
 
 - Read the plan or issue the user names, and say its title.
+  - A diagnosis from `../agent-diagnose/SKILL.md` is a plan.
   - With no plan, follow `../agent-plan/SKILL.md` first.
-  - If it stops at "small and obvious", build without one.
+    - If it stops at "small and obvious", build without one.
+  - For a bug with no diagnosis and no known cause, follow `../agent-diagnose/SKILL.md` first instead.
 - Its acceptance checks are the finish line.
 - If the branch already has commits for this plan, read them and carry on from there.
   - Don't redo what landed.
