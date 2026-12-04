@@ -11,6 +11,7 @@ Every rule here is a default. The project's own rules win, and a step the projec
 ## 1. Read the plan
 
 - Read the plan or issue the user names, and say its title.
+  - Assign yourself to the issue.
   - A diagnosis from `../agent-diagnose/SKILL.md` is a plan.
   - With no plan, follow `../agent-plan/SKILL.md` first.
     - If it stops at "small and obvious", build without one.

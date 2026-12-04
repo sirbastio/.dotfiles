@@ -30,6 +30,7 @@ description: Write a pull request's description and open it. Use whenever a pull
   - The picture is the smallest that does it: a before and after table, pseudocode, a call tree, a component tree, a file tree or a diagram.
   - Where it alters something that was already there, mark it as a diff.
 - Why: the problem, in a sentence or two. Link the plan's issue where there is one.
+  - If this PR should close the issue then include that.
 - Risk: whether it can be undone, and the worst thing it could break. Two lines.
 - A bullet is one short line. Use the project's own terms, from its glossary where it has one.
 
