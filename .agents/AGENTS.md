@@ -17,9 +17,7 @@
   - When: By default only when asked or needed.
   - How: Only commit changes you made. Preserve existing uncommitted changes.
 
-- Pushing & PRs
-  - Before PR: By default, ask.
-  - After PR: Go ahead.
+- Pushing & PRs: Drafts allowed, don't ask.
 
 - Merging: Never.
 

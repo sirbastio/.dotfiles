@@ -11,6 +11,7 @@
       "Bash(gh pr *)",
       "Bash(gh issue *)",
       "Bash(git switch *)",
+      "Bash(git checkout *)",
       "Bash(rex capture *)",
       "Bash(rex block ls *)",
       "Bash(rex block list *)",
@@ -38,12 +39,17 @@
       "Bash(git push *--force*)",
       "Bash(git push *-f)",
       "Bash(git push *-f *)",
+      "Bash(git push +*)",
+      "Bash(git push * +*)",
       "Bash(git reset *--hard*)",
-      "Bash(git clean *)"
+      "Bash(git clean *)",
+      "Bash(gh pr merge *)"
     ],
     "ask": [
-      "Bash(git checkout *)",
-      "Bash(gh pr merge *)"
+      "Bash(git push *--delete*)",
+      "Bash(git push -d *)",
+      "Bash(git push * -d)",
+      "Bash(git push * -d *)"
     ],
     "defaultMode": "auto"
   },
