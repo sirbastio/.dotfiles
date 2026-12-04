@@ -9,3 +9,8 @@ fi
 
 typeset -U PATH                 # avoid duplicates in the path
 PATH="$HOME/.local/bin:$PATH"   # ensure user commands take preference
+
+# Rex CLI: Rex only adds this to PATH inside its own terminals; `Current` follows app updates
+rex_bin="$HOME/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS"
+[[ -x "$rex_bin/rex" ]] && PATH="$PATH:$rex_bin"
+unset rex_bin
