@@ -1,0 +1,49 @@
+{
+  "permissions": {
+    "allow": [
+      "command(git branch)",
+      "command(git push)",
+      "command(gh pr)",
+      "command(gh issue)",
+      "command(git switch)",
+      "command(git checkout)",
+      "command(rex capture)",
+      "command(rex block ls)",
+      "command(rex block list)",
+      "command(rex skill show)",
+      "command(rex api describe)",
+      "command(rex api list)",
+      "command(rex api ls)",
+      "command(rex --help)",
+      "command(rex run --help)",
+      "command(rex block --help)",
+      "command(rex api --help)",
+      "command(rex whoami)",
+      "command(rex actions)",
+      "command(rex hosts)",
+      "command(rex server status)",
+      "command(rex client ls)",
+      "command(defaults read)",
+      "command(security find-identity)",
+      "command(security find-certificate)",
+      "command(xcrun devicectl list)",
+      "command(xcrun devicectl device info)"
+    ],
+    "deny": [
+      "command(regex:git push (--force.*|-f|\\+.*))",
+      "command(regex:git push .* (--force.*|-f|\\+.*))",
+      "command(regex:git push .* .* (--force.*|-f|\\+.*))",
+      "command(regex:git push .* .* .* (--force.*|-f|\\+.*))",
+      "command(git reset --hard)",
+      "command(regex:git reset .* --hard)",
+      "command(git clean)",
+      "command(gh pr merge)"
+    ],
+    "ask": [
+      "command(regex:git push (--delete|-d))",
+      "command(regex:git push .* (--delete|-d))",
+      "command(regex:git push .* .* (--delete|-d))",
+      "command(regex:git push .* .* .* (--delete|-d))"
+    ]
+  }
+}

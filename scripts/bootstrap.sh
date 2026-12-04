@@ -285,8 +285,8 @@ stow_dotfiles() {
   # And for ~/.codex, ~/.agents/skills, and ~/.gemini: Codex and Gemini/Antigravity
   # keep credentials and state there, and other tools install their own skills
   # into ~/.agents/skills next to the ones linked from this repo.
-  log "Creating ~/.codex, ~/.agents/skills, and ~/.gemini/config"
-  mkdir -p "$HOME/.codex/rules" "$HOME/.agents/skills" "$HOME/.gemini/config"
+  log "Creating ~/.codex, ~/.agents/skills, ~/.gemini/config, and ~/.gemini/antigravity-cli"
+  mkdir -p "$HOME/.codex/rules" "$HOME/.agents/skills" "$HOME/.gemini/config" "$HOME/.gemini/antigravity-cli"
 
   # And for ~/.vim: Vim keeps undo history in ~/.vim/undo.
   log "Creating ~/.vim"
