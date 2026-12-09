@@ -86,7 +86,7 @@
       "effortLevel": "medium"
     },
     "claude-fable-5-2": {
-      "effortLevel": "high"
+      "effortLevel": "medium"
     }
   },
   "autoMemoryEnabled": false,
@@ -94,5 +94,6 @@
   "editorMode": "normal",
   "verbose": false,
   "remoteControlAtStartup": true,
-  "agentPushNotifEnabled": true
+  "agentPushNotifEnabled": true,
+  "outputStyle": "Concise"
 }

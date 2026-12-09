@@ -12,6 +12,7 @@ Every rule here is a default. The project's own rules win, and a step the projec
 
 - Read the plan or issue the user names, and say its title.
   - Assign yourself to the issue before starting work (`gh issue edit <n> --add-assignee @me` on GitHub if your issue tools can't assign).
+  - Update the status of the issue to "In progress".
   - A diagnosis from `../agent-diagnose/SKILL.md` is a plan.
   - With no plan, follow `../agent-plan/SKILL.md` first.
     - If it stops at "small and obvious", build without one.
