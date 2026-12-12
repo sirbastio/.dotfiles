@@ -17,8 +17,20 @@ return {
         local parse = lint.linters.cspell.parser
         lint.linters.cspell.parser = function(output, bufnr)
             local ok, words = pcall(vim.fn.readfile, vim.o.spellfile)
+            local known = {}
+            for _, word in ipairs(ok and words or {}) do
+                known[word:lower()] = true
+            end
+
             return vim.tbl_filter(function(diagnostic)
-                return not (ok and vim.list_contains(words, diagnostic.message:match("%((.-)%)")))
+                local fragment = diagnostic.message:match("%((.-)%)") or ""
+
+                -- cspell splits camelCase and reports only the unknown piece, so check the whole word too
+                local line = vim.api.nvim_buf_get_lines(bufnr, diagnostic.lnum, diagnostic.lnum + 1, false)[1] or ""
+                local head = line:sub(1, diagnostic.col):match("[%a\128-\255]*$")
+                local tail = line:sub(diagnostic.col + 1):match("^[%a\128-\255]*")
+
+                return not (known[fragment:lower()] or known[(head .. tail):lower()])
             end, parse(output, bufnr))
         end
 
