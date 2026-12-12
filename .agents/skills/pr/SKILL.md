@@ -26,12 +26,12 @@ description: Write a pull request's description and open it. Use whenever a pull
 - Fill the project's pull request template, in its order. 
   - With none: What changed, Why, Verified, Risk.
   - Drop a heading with nothing under it.
-- What changed: one sentence, then one picture or up to five bullets, never both.
+- What changed: one sentence, then one picture or a few bullets, never both.
   - The picture is the smallest that does it: a before and after table, pseudocode, a call tree, a component tree, a file tree or a diagram.
   - Where it alters something that was already there, mark it as a diff.
 - Why: the problem, in a sentence or two. Link the plan's issue where there is one.
   - If this PR should close the issue then include that.
-- Risk: whether it can be undone, and the worst thing it could break. Two lines.
+- Risk: whether it can be undone, and the worst thing it could break. Keep it brief.
 - A bullet is one short line. Use the project's own terms, from its glossary where it has one.
 
 ## 3. Fold the evidence away
@@ -58,10 +58,10 @@ description: Write a pull request's description and open it. Use whenever a pull
 
 ## 6. Open it
 
-- Push and open the pull request, ready and not as a draft.
+- Push and open the pull request as a draft.
 - If the branch already has an open pull request, push to it and rewrite its description with `gh pr edit`, never a new pull request or a comment.
   - Keep what a reviewer added, and replace evidence from an older commit.
-  - If it's a draft, mark it ready.
+  - Leave it a draft or ready, as it was.
 - Never merge.
 
 ## 7. Attach the captures

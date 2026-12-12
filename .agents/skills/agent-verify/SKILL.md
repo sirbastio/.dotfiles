@@ -32,6 +32,7 @@ Tests and the project's checks belong to Build. This is proof on the real thing.
 ## 3. Pick the checker
 
 - Give the checks that can run here to a fresh sub-agent.
+  - The builder checks what it meant to build, so it doesn't judge its own work.
   - It gets the checks, and nothing of how the change was built.
   - On a small change, check them yourself.
 - A check that can't run here goes to step 6 as "not run here".

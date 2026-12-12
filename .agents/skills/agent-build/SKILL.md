@@ -33,7 +33,7 @@ Every rule here is a default. The project's own rules win, and a step the projec
 
 ## 3. Prepare the ground
 
-- Remove dead code the change would build on, as its own commit.
+- Remove dead code the change would build on, as its own commit, so the change builds on a simpler base and the removal can be checked on its own.
 
 ## 4. Build one unit at a time
 
@@ -44,7 +44,7 @@ A unit is one behaviour: its test and its code.
 - Run that test and the type check. Move on only when both pass.
 - Commit the unit. Commit only what you changed.
   - On a machine that won't outlast the session, push the branch after each commit.
-- Never write all the tests first.
+- Never write all the tests first: a test needs the code's shape, which the plan doesn't give.
 - Where a test would be costly or brittle, or the project has no tests, use the closest thing that runs (a script, a command) and say so.
   - No test is better than a bad one.
 
@@ -76,15 +76,13 @@ For a change of structure only:
 
 On a small change, skip this step.
 
-- Give the diff to fresh sub-agents, one question each:
+- Give the diff to fresh sub-agents, one question each. The session that built the change doesn't judge it: it sees what it meant to build.
   - **Bugs**: try to break the change.
     - A finding counts only when a run shows it.
       - One no run could show is noted as a follow-up, not fixed.
     - Flip one condition the change adds and run the tests. If they still pass, name the missing test.
-  - **Plan**: what's missing, what wasn't asked for, and what's built wrong.
-    - Each finding quotes the plan's line.
-  - **Rules**: where it breaks the project's written rules, comments included.
-    - Each finding names the rule.
+  - **Plan and rules**: what's missing, what wasn't asked for, what's built wrong, and where it breaks the project's written rules, comments included.
+    - Each finding quotes the plan's line or names the rule.
     - Skip what the project's tooling already enforces.
 - No findings is a valid result.
 - Fix what is found.
@@ -113,7 +111,7 @@ On a small change, skip this step.
 
 - Make the smallest change that meets the goal.
 - Check data where it enters the program, and trust the types inside.
-- Don't comment the project's own code. Rename, extract or type until it needs no comment.
+- Don't comment the project's own code: prose goes stale while the code moves on. Rename, extract or type until it needs no comment.
   - Keep a comment only for:
     - a licence header,
     - behaviour forced by a dependency, platform, vendor or protocol,

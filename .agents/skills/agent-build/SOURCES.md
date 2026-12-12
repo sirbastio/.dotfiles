@@ -53,6 +53,7 @@ The steps of `SKILL.md` in order, and the source of each idea.
 | | A bug finding counts only when a run shows it | poteto: `interrogate` ("Leave out anything you did not run") |
 | | A bug finding no run could show is noted as a follow-up, not fixed | poteto: "Autopilot-full" playbook ("Block a PR only for a problem you can show... everything else goes in a follow-up"). Loose: hers is about what blocks a merge, this is about what Build fixes |
 | | Bugs: flip one condition the change adds, and a suite that still passes is missing a test | Addy: `code-review-and-quality` ("A mutation that stays green is a finding: name the test case that is missing") |
+| | Plan and rules, as one question for one sub-agent | Phillipe: both compare the diff against a written document, so one reviewer reads for both. Matt keeps Spec and Standards apart |
 | | Plan: what's missing, what wasn't asked for, what's built wrong | Matt: `code-review` (Spec) |
 | | Each plan finding quotes the plan's line | Matt: `code-review` ("Quote the spec line for each finding") |
 | | Rules: where it breaks the project's written rules | Matt: `code-review` (Standards), without his list of code smells |
@@ -83,7 +84,7 @@ Left out, and why:
 |---|---|---|
 | Agree with the user where the tests go | Matt: `tdd` | A question round before every build |
 | Tidying belongs to review, not the loop | Matt: `tdd` | Covered by the smallest change and the read of the whole diff in step 6 |
-| A fresh agent that only strips comments | poteto: `no-comments` | Folded into the Rules question in step 7 |
+| A fresh agent that only strips comments | poteto: `no-comments` | Folded into the Plan and rules question in step 7 |
 | A sub-agent per issue in its own worktree | Matt: `implement-spec`. poteto: "Feature" playbook | Running several builds at once is a different skill |
 | A fixed list of code smells for the reviewer | Matt: `code-review` | The project's written rules only |
 | Use the tool's own code review, such as Claude Code's `/code-review` | Phillipe: global rule | Phillipe cut it, to follow Matt and poteto instead |

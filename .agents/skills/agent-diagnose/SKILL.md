@@ -44,7 +44,7 @@ The cause is a fact. Find it by running things, not by asking the user or readin
 
 ## 4. Find the cause
 
-- Write three to five possible causes before testing any.
+- Write several possible causes before testing any, so the first theory isn't the only one tested.
   - Each says what it predicts: "if this is the cause, changing X makes the failure go away".
   - One with no prediction is dropped.
   - Take them from a trace of the code the command runs, and from what changed since it last worked.

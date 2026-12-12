@@ -42,6 +42,7 @@ Use the first that fits:
 - Something the agent can reach next time: access, logs, a script.
 - A permission rule, where the harness stopped the agent on something the written rules let it do.
   - The written rules decide when to ask. The harness blocks only what can't be undone.
+- More effort, where the work was shallow and no rule was missing or broken: name the step and suggest a higher effort level for it.
 - A line in the project's rules, or in its verify skill.
 - A line in a global skill, only when it would hold in any project.
 

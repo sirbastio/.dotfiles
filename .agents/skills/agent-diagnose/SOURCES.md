@@ -27,7 +27,7 @@ The steps of `SKILL.md` in order, and the source of each idea.
 | | No theory until the command has failed once | Matt: `diagnosing-bugs` ("No red-capable command, no Phase 2") |
 | | Can't make it fail: stop, say what was tried, ask for access, a capture or leave to log | Matt: `diagnosing-bugs`. poteto asks the user only with a stated reason |
 | 3. Shrink it | Cut one thing at a time, until everything left is needed | Matt: `diagnosing-bugs` ("Minimise") |
-| 4. Find the cause | Three to five possible causes before testing any | Matt: `diagnosing-bugs` (Phase 3) |
+| 4. Find the cause | Several possible causes before testing any | Matt: `diagnosing-bugs` (Phase 3) |
 | | Each states what it predicts, or is dropped | Matt: `diagnosing-bugs` ("falsifiable") |
 | | Take them from a trace of the code and from what changed since it last worked | poteto: "Bug fix" playbook, step 2 (a trace, and `why` for regression history) |
 | | Bisect when it worked at an earlier commit | Matt: `diagnosing-bugs` ("Bisection harness") |

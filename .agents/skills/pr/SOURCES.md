@@ -18,7 +18,7 @@ The steps of `SKILL.md` in order, and the source of each idea. These rules were 
 | | Drop a heading with nothing under it | poteto: "Opening a PR" playbook ("dropping empty ones") |
 | | The project's own terms, from its glossary | Matt: `pr` ("Use the user's domain language from `GLOSSARY.md`") |
 | | Too big for the space: say so and where it could be split | Cursor's team kit: `make-pr-easy-to-review` ("recommend splitting instead of polishing around the problem"). poteto: "Opening a PR" playbook ("Stack follow-ups"). Claude: so the 40 lines have a way out other than cramming |
-| 2. Say what changed and why | A picture or up to five bullets, never both | Claude, from prepr's pull request 246, where bullets restated the tree. Matt: `pr` ("keep prose brief") |
+| 2. Say what changed and why | A picture or a few bullets, never both | Claude, from prepr's pull request 246, where bullets restated the tree. Matt: `pr` ("keep prose brief") |
 | | Say what changed and why | poteto: "Opening a PR" playbook. Matt: `pr` |
 | | Link the plan's issue | Cursor's team kit (`cursor-team-kit` in `cursor/plugins`): `make-pr-easy-to-review` ("Link issue trackers... when they explain intent"). Review's step 1 reads the plan from it |
 | | Open with the smallest picture that shows the change | Matt: `pr` (Summary), credited there to Dex Horthy's `show-me` skill |

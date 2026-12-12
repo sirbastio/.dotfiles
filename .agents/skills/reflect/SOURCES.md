@@ -32,6 +32,7 @@ The steps of `SKILL.md` in order, and the source of each idea.
 | | Something the agent can reach next time | Matt: `retro` (Information access) |
 | | A permission rule, where the harness stopped the agent on something the written rules let it do | Phillipe. Claude's wording |
 | | The written rules decide when to ask, the harness blocks only what can't be undone | Phillipe: the harness allows pushes and PRs so a project can lift the ask, and `CLAUDE.md` carries the ask |
+| | More effort before a new line, where the work was shallow and no rule was missing or broken | Anthropic: "Unhobbling agent harnesses" ("If work looks shallow, try higher effort before adding instructions"). Phillipe agreed |
 | | A line in the project's rules or its verify skill | Matt: `retro`. poteto: `reflect`. The verify skill is Phillipe's `verify-setup` |
 | | A global skill only when it holds in any project | Phillipe: the facts go in the project, the method in the global skills |
 | | Change or remove a line before adding one | Matt: `retro` (No-ops, and `AGENTS.md` used sparingly). poteto: `correct` ("Drop a rule once its mistake can't happen") |
