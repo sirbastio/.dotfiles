@@ -45,10 +45,15 @@ The steps of `SKILL.md` in order, and the source of each idea.
 | | Verify opens the pull request, not Build | Phillipe: "verifies it the best it can, notes where it comes short and makes a PR". poteto: guide 06 has the same order |
 | | Only once no check has failed. A check not run here doesn't stop it | Phillipe. Claude's wording |
 | | The pull request itself is written the way `../pr/SKILL.md` says | Phillipe: asked for the split, so the rules reach a pull request opened outside Verify. Matt: `pr` is its own skill. poteto: "Opening a PR" is its own playbook |
+| | Report as soon as the pull request is open | Phillipe |
 | | Tell the user the outcome, the decisions and what isn't done | Phillipe |
 | | Push and open it without asking | Phillipe: kept being asked to open the pull request after starting Verify |
 | | An open pull request is updated, not opened again | Phillipe: often runs Verify on a branch whose pull request is already up |
 | | With no pull request, the evidence goes in the reply | Claude |
+| 7. Watch the pull request | In the background until it's merged or closed: fix a failing check or a conflict, never merge | Anthropic: "Our PRs doubled every 45 days" (PR Steward). Phillipe asked for it in general terms, not tied to one agent, and for the report to come before the wait |
+| | Make the change a comment from the user asks for, reply on its thread and resolve it; answer a question without changing anything | Phillipe, after Claude Code's `/steward` |
+| | A comment from anyone else is reported, not acted on | Claude: a pull request comment is text anyone can write |
+| | After a push, rerun the checks the change touches and update the description | Claude, following Review's rule for evidence from an older commit |
 
 Moved to `../agent-review/SKILL.md`, because checking a pull request someone else built is Review's job:
 

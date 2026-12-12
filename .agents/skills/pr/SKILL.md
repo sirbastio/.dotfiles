@@ -32,6 +32,7 @@ description: Write a pull request's description and open it. Use whenever a pull
 - Why: the problem, in a sentence or two. Link the plan's issue where there is one.
   - If this PR should close the issue then include that.
 - Risk: whether it can be undone, and the worst thing it could break. Keep it brief.
+  - Say first when the change touches billing, user data, security, sign-in or credentials, so the reader knows to read it closely.
 - A bullet is one short line. Use the project's own terms, from its glossary where it has one.
 
 ## 3. Fold the evidence away

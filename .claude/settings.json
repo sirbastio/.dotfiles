@@ -4,6 +4,7 @@
   "spinnerTipsEnabled": false,
   "autoMemoryEnabled": false,
   "verbose": false,
+  "maxProseWidth": 80,
   "remoteControlAtStartup": true,
   "agentPushNotifEnabled": true,
   "enabledPlugins": {

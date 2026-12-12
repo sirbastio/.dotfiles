@@ -68,5 +68,22 @@ Tests and the project's checks belong to Build. This is proof on the real thing.
 - Once no check has failed, open the pull request the way `../pr/SKILL.md` does, where the project uses them.
   - Push and open it without asking: starting this skill is the go-ahead.
   - If the branch already has an open pull request, push to it and update that one instead.
-- Tell the user the outcome, what you decided, and what isn't done.
+- Tell the user the outcome, what you decided, and what isn't done, as soon as the pull request is open.
   - With no pull request, the evidence goes in the reply.
+
+## 7. Watch the pull request
+
+- Do this in the background until merged or closed.
+- Failing check/conflict:
+  - Fix it the way `../agent-build/SKILL.md` builds, and push.
+- Comment from the user:
+  - Asks for a change:
+    - Make it the way `../agent-build/SKILL.md` builds, and push.
+    - Reply on its thread with what changed, and resolve the thread.
+  - Asks a question:
+    - Answer on its thread, and change nothing.
+- After a push:
+  - Rerun the checks the change touches.
+  - Update the description the way `../pr/SKILL.md` does.
+- Tell the user what you fixed.
+- Never merge.

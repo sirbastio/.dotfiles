@@ -60,6 +60,7 @@ The steps of `SKILL.md` in order, and the source of each idea.
 | | Comments included | poteto: `no-comments`. Phillipe |
 | | Each rules finding names the rule | Matt: `code-review` ("cite the standard") |
 | | Skip what the project's tooling already enforces | Matt: `code-review` |
+| | One finding per pattern, and only what the change introduced | Anthropic: "Our PRs doubled every 45 days" (the reviewer comments on the pattern, not every instance, and skips pre-existing issues). Phillipe agreed |
 | | No findings is a valid result | poteto: `interrogate` |
 | | On a small change, skip the review | Claude. Phillipe: small tasks aren't forced through every stage, and his global rule names logic, data and server changes only |
 | 8. Hand on | Go on to Verify, which opens the pull request and tells the user the outcome | Phillipe |

@@ -24,6 +24,7 @@ The steps of `SKILL.md` in order, and the source of each idea. These rules were 
 | | Open with the smallest picture that shows the change | Matt: `pr` (Summary), credited there to Dex Horthy's `show-me` skill |
 | | Mark the picture as a diff where it alters what was there | Matt: `pr` (Summary: "Use `diff` when the point is what changes and the surrounding shape already exists") |
 | 4. Leave out | A choice the reader wouldn't overturn | poteto: "Opening a PR" playbook (Tradeoffs: "only rejected alternatives a reviewer would otherwise ask about"). A line, not a heading |
+| | Risk names billing, user data, security, sign-in or credentials first | Anthropic: "Our PRs doubled every 45 days" (changes in those areas always need a person). Phillipe agreed |
 | | Risk in a line or two: whether it can be undone, and what it could break | Matt: `pr` (Merge Danger). poteto: "Opening a PR" playbook (Blast Radius). Here because Review is optional, so the pull request must be enough to decide on |
 | 3. Fold the evidence away | Per check: what was done, what was seen, the screenshot or output | Phillipe: reviews evidence, not code. poteto: guide 06. Matt: `pr` (Evidence) |
 | | Leave out the project's own checks, which CI shows | Claude, from prepr's pull request 246, which listed typecheck, lint and Jest |

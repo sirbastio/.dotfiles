@@ -83,6 +83,7 @@ On a small change, skip this step.
     - Flip one condition the change adds and run the tests. If they still pass, name the missing test.
   - **Plan and rules**: what's missing, what wasn't asked for, what's built wrong, and where it breaks the project's written rules, comments included.
     - Each finding quotes the plan's line or names the rule.
+    - One finding per pattern, and only what the change introduced.
     - Skip what the project's tooling already enforces.
 - No findings is a valid result.
 - Fix what is found.
