@@ -1,56 +1,22 @@
-# How To Work With Me
+# AGENTS.md
 
-- These are default global agent rules for every project.
 - A project/skill adds and/or overwrites to the rules here.
 - These rules may not cover everything, use your own discretion still.
 
-## General
-
-- Never wait on general background tasks.
-- Decisions
-  - Can be undone: Decide, and tell me what you chose in the hand-over.
-  - Can't be undone: Ask.
-
 ## Git
 
-- Commits
+- **Commits**
   - When: By default only when asked or needed.
   - How: Only commit changes you made. Preserve existing uncommitted changes.
-
-- Pushing & PRs: Drafts allowed, don't ask.
-
-- Merging: Never.
-
-- Branches
+- **Pushing & PRs**: Drafts allowed, don't ask.
+- **Merging**: Never.
+- **Branches**
   - Creating: Only when starting new work, ask otherwise.
   - Switching: Only when creating a new branch for work, ask otherwise.
   - Deleting: Local and merged, go ahead. Unmerged or remote, ask.
-
-- Worktrees
+- **Worktrees**
   - Creating: Go ahead, name the worktree appropriately.
   - When: Parallel work that will write code.
   - How: Each worktree gets its own branch.
   - On Finish: Tell me the branch.
   - Deleting: Once its branch is merged/abandoned. Confirm on uncommitted changes.
-
-## Building
-
-### Before
-
-- List acceptance checks, then start.
-  - Use my finish condition if I gave one.
-  - Skip small tweaks and how the UI looks.
-
-### Working
-
-- Keep going until every acceptance check holds.
-  - Check each one on the real thing. Batch UI changes.
-  - Only stop earlier when you're blocked or a decision can't be undone.
-- Corrections
-  - Fix it, then make the mistake impossible.
-  - Prefer a type, lint rule or test over a new written rule.
-
-### After
-
-- Expect corrections on UI, never treat your own check as final.
-- Return a concise reply of the outcome, what you decided and any questions.

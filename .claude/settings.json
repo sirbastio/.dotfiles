@@ -1,9 +1,4 @@
 {
-  "attribution": {
-    "commit": "",
-    "pr": "",
-    "sessionUrl": false
-  },
   "permissions": {
     "allow": [
       "Bash(git branch *)",
@@ -12,28 +7,8 @@
       "Bash(gh issue *)",
       "Bash(git switch *)",
       "Bash(git checkout *)",
-      "Bash(rex capture *)",
-      "Bash(rex block ls *)",
-      "Bash(rex block list *)",
-      "Bash(rex skill show)",
-      "Bash(rex api describe *)",
-      "Bash(rex api list)",
-      "Bash(rex api ls)",
-      "Bash(rex --help)",
-      "Bash(rex run --help)",
-      "Bash(rex block --help)",
-      "Bash(rex api --help)",
-      "Bash(rex whoami *)",
-      "Bash(rex actions)",
-      "Bash(rex actions --json)",
-      "Bash(rex hosts)",
-      "Bash(rex server status)",
-      "Bash(rex client ls)",
-      "Bash(defaults read *)",
-      "Bash(security find-identity *)",
-      "Bash(security find-certificate *)",
-      "Bash(xcrun devicectl list *)",
-      "Bash(xcrun devicectl device info *)"
+      "Bash(rex *)",
+      "Bash(xcrun simctl *)"
     ],
     "deny": [
       "Bash(git push *--force*)",
@@ -50,20 +25,6 @@
       "Bash(git push -d *)",
       "Bash(git push * -d)",
       "Bash(git push * -d *)"
-    ],
-    "defaultMode": "auto"
-  },
-  "hooks": {
-    "SessionStart": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "/bin/sh -c 'rex __internal session-start --agent claude --feature-session-naming=false 2>/dev/null || true'",
-            "timeout": 5
-          }
-        ]
-      }
     ]
   },
   "enabledPlugins": {
@@ -79,21 +40,17 @@
       }
     }
   },
+  "outputStyle": "Concise",
   "viewMode": "focus",
   "spinnerTipsEnabled": false,
   "modelSettings": {
-    "claude-opus-5-5": {
-      "effortLevel": "medium"
-    },
     "claude-fable-5-2": {
       "effortLevel": "medium"
     }
   },
   "autoMemoryEnabled": false,
-  "theme": "dark",
-  "editorMode": "normal",
   "verbose": false,
   "remoteControlAtStartup": true,
   "agentPushNotifEnabled": true,
-  "outputStyle": "Concise"
+  "model": "claude-fable-5-2"
 }

@@ -2,6 +2,7 @@
 .zsh_history
 .zcompdump
 .zsh_sessions
+/.config/nvim/spell/*.add
 /.config/nvim/spell/*.spl
 /.ssh/*
 !/.ssh/config
