@@ -1,4 +1,24 @@
 {
+  "outputStyle": "Concise",
+  "viewMode": "focus",
+  "spinnerTipsEnabled": false,
+  "autoMemoryEnabled": false,
+  "verbose": false,
+  "remoteControlAtStartup": true,
+  "agentPushNotifEnabled": true,
+  "enabledPlugins": {
+      "clangd-lsp@claude-plugins-official": true,
+      "typescript-lsp@claude-plugins-official": true,
+      "dotfiles@synced": true
+  },
+  "extraKnownMarketplaces": {
+      "sirbastio": {
+          "source": {
+              "source": "git",
+              "url": "https://github.com/sirbastio/.dotfiles.git"
+          }
+      }
+  },
   "permissions": {
     "allow": [
       "Bash(git branch *)",
@@ -26,31 +46,5 @@
       "Bash(git push * -d)",
       "Bash(git push * -d *)"
     ]
-  },
-  "enabledPlugins": {
-    "clangd-lsp@claude-plugins-official": true,
-    "typescript-lsp@claude-plugins-official": true,
-    "dotfiles@synced": true
-  },
-  "extraKnownMarketplaces": {
-    "sirbastio": {
-      "source": {
-        "source": "git",
-        "url": "https://github.com/sirbastio/.dotfiles.git"
-      }
-    }
-  },
-  "outputStyle": "Concise",
-  "viewMode": "focus",
-  "spinnerTipsEnabled": false,
-  "modelSettings": {
-    "claude-fable-5-2": {
-      "effortLevel": "medium"
-    }
-  },
-  "autoMemoryEnabled": false,
-  "verbose": false,
-  "remoteControlAtStartup": true,
-  "agentPushNotifEnabled": true,
-  "model": "claude-fable-5-2"
+  }
 }
