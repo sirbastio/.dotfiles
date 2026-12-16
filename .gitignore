@@ -27,3 +27,8 @@
 !/.gemini/antigravity-cli/
 /.gemini/antigravity-cli/*
 !/.gemini/antigravity-cli/settings.json
+/.pi/*
+!/.pi/agent/
+/.pi/agent/*
+!/.pi/agent/AGENTS.md
+!/.pi/agent/settings.json
