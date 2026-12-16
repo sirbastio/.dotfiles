@@ -34,7 +34,11 @@ set("x", "<S-Tab>", "<gv", { desc = "Outdent selected lines" })
 set("x", "<Tab>", ">gv", { desc = "Indent selected lines" })
 
 -- === SEARCH === --
-set("n", "<Esc>", "<cmd>nohlsearch<CR>", { desc = "[c]lear search highlights" })
+set("n", "<Esc>", function()
+    vim.cmd.nohlsearch()
+    -- Neovim clears multiple cursors with Ctrl+L, which is used for navigation below
+    vim.api.nvim_buf_clear_namespace(0, vim.api.nvim_create_namespace("nvim.multicursor"), 0, -1)
+end, { desc = "[c]lear search highlights and extra cursors" })
 
 -- === SPELLING === --
 set("n", "zg", function()

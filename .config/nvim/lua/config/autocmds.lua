@@ -7,7 +7,7 @@ autocmd("TextYankPost", {
     group = augroup("HighlightYank", { clear = true }),
     desc = "Highlight yanked text",
     callback = function()
-        vim.hl.on_yank({ higroup = "IncSearch", timeout = 50 })
+        vim.hl.hl_op({ higroup = "IncSearch", timeout = 50 })
     end,
 })
 

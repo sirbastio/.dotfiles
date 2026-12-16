@@ -7,6 +7,7 @@ brew "fastfetch"
 brew "fd"
 brew "ffmpeg"
 brew "fzf"
+brew "google-colab-cli"
 brew "imagemagick"
 brew "potrace"
 brew "resvg"
@@ -24,6 +25,7 @@ brew "git-delta"
 brew "lazygit"
 
 # CLI Tools
+brew "actionlint"
 brew "ast-grep"
 brew "btop"
 brew "neovim"
@@ -36,9 +38,11 @@ brew "yazi"
 cask "claude-code"
 cask "codex"
 cask "antigravity-cli"
+brew "ollama"
+brew "pi-coding-agent"
 
 ## Dependencies
-brew "bun" # github-preview.nvim
+brew "bun"
 brew "poppler"
 brew "sevenzip"
 brew "tree-sitter-cli"
@@ -63,19 +67,19 @@ if OS.mac?
   cask "discord"
   cask "ghostty"
   cask "google-chrome"
-  cask "grok-bot"
   cask "hammerspoon"
+  cask "handy"
   cask "herdr-app"
-  cask "logi-options+"
+  cask "hermes-desktop"
   cask "notion"
   cask "obsidian"
   cask "raycast"
+  cask "rex-app"
   cask "spotify"
-  cask "t3-code"
+  cask "t3-code@nightly"
   cask "tailscale-app"
   cask "ticktick"
-  cask "visual-studio-code"
-  cask "wispr-flow"
+  cask "antibodysw/tap/wiztree"
 
   # iOS development
   brew "cocoapods"
@@ -83,11 +87,9 @@ if OS.mac?
 
   # App Store (sign in to the App Store first)
   brew "mas"
-  mas "Adobe Lightroom", id: 1451544217
   mas "Goodnotes", id: 1444383602
   mas "Microsoft Excel", id: 462058435
   mas "Microsoft Outlook", id: 985367838
-  mas "Microsoft PowerPoint", id: 462062816
   mas "Microsoft Word", id: 462054704
   mas "OneDrive", id: 823766827
   mas "Windows App", id: 1295203466

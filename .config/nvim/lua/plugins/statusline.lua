@@ -17,6 +17,12 @@ local function muted_component_color()
     return { bg = spec.bg0, fg = spec.fg2 }
 end
 
+-- the theme's full git colors, since lualine would otherwise use the muted gutter signs
+local function git_colors()
+    local git = require("github-theme.spec").load("github_dark_default").git
+    return { added = { fg = git.add }, modified = { fg = git.changed }, removed = { fg = git.removed } }
+end
+
 -- the file name turns yellow while the buffer has unsaved changes
 local function filename_color()
     if vim.bo.modified then
@@ -39,6 +45,12 @@ local function format_mode(mode)
     end
 
     return mode:sub(1, 1)
+end
+
+-- the register a macro is being recorded into, hidden when not recording
+local function recording()
+    local register = vim.fn.reg_recording()
+    return register ~= "" and "● REC @" .. register or ""
 end
 
 local function plural(count, word)
@@ -115,6 +127,11 @@ return {
         "nvim-lualine/lualine.nvim",
         dependencies = { "nvim-tree/nvim-web-devicons" },
         opts = function()
+            -- lualine can take a second to notice a recording starting or stopping
+            vim.api.nvim_create_autocmd({ "RecordingEnter", "RecordingLeave" }, {
+                callback = vim.schedule_wrap(function() require("lualine").refresh() end),
+            })
+
             return {
                 options = {
                     globalstatus = true,
@@ -125,8 +142,13 @@ return {
                 sections = {
                     lualine_a = { { "mode", fmt = format_mode } },
                     lualine_b = {
+                        { recording, color = git_colors().removed },
                         { "branch", on_click = function() vim.cmd("Neogit") end, icon ="" },
-                        { "diff", on_click = function() Snacks.picker.git_diff() end, symbols ={ added = " ", modified = " ", removed = " " } },
+                        {
+                            "diff",
+                            diff_color = git_colors(),
+                            on_click = function() Snacks.picker.git_diff() end,
+                        },
                     },
                     lualine_c = {
                         {
