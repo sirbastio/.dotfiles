@@ -68,6 +68,7 @@ start bootstrap
       ├── create ~/.ssh and other state folders, then link configs with GNU Stow
       ├── install TPM and configured tmux plugins
       ├── point Hammerspoon at ~/.config/hammerspoon (macOS)
+      ├── restore AltTab settings (macOS)
       ├── build the bat theme cache (used by bat and delta)
       └── create Atuin's log directory and check the login shell
 ```

@@ -308,6 +308,20 @@ configure_hammerspoon() {
   defaults write org.hammerspoon.Hammerspoon MJConfigFile "~/.config/hammerspoon/init.lua"
 }
 
+configure_alt_tab() {
+  if [[ "$(uname -s)" != "Darwin" ]]; then
+    return 0
+  fi
+
+  # AltTab keeps its settings in macOS preferences, so stow can't link them.
+  # alt-tab.plist holds only the settings, not AltTab's own ids and window sizes.
+  log "Restoring AltTab settings"
+  defaults import com.lwouis.alt-tab-macos "$DOTFILES_DIR/scripts/alt-tab.plist"
+  if pgrep -x AltTab >/dev/null; then
+    warn "AltTab is running. Quit and reopen it to use the restored settings."
+  fi
+}
+
 build_bat_cache() {
   if ! command_exists bat; then
     warn "bat is not installed yet; skipping the bat theme cache."
@@ -459,6 +473,7 @@ main() {
   fi
 
   configure_hammerspoon
+  configure_alt_tab
   build_bat_cache
   configure_atuin
   check_zsh_shell
