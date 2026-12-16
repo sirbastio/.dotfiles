@@ -38,22 +38,34 @@ local function setup_preview_buffers()
         end)),
     })
 
-    autocmd({ "BufWritePost", "BufModifiedSet" }, {
+    local keep_preview_buf = on_normal_file_buffer(function(event)
+        if event.buf == preview_buf then
+            preview_buf = nil
+            require("barbar.ui.render").update(true, false)
+        end
+    end)
+
+    autocmd("BufWritePost", {
         group = preview_buf_group,
-        desc = "When a preview buffers file is modified or saved, remove it as a preview buffer, and rerender the tabs",
-        callback = on_normal_file_buffer(function(event)
-            if event.buf == preview_buf then
-                preview_buf = nil
-                require("barbar.ui.render").update(true, false)
-            end
-        end),
+        desc = "When a preview buffers file is saved, remove it as a preview buffer, and rerender the tabs",
+        callback = keep_preview_buf,
+    })
+
+    autocmd("OptionSet", {
+        group = preview_buf_group,
+        pattern = "modified",
+        desc = "When a preview buffers file is modified, remove it as a preview buffer, and rerender the tabs",
+        -- OptionSet doesn't say which buffer changed (event.buf is 0), but runs with it as the current one
+        callback = function()
+            keep_preview_buf({ buf = vim.api.nvim_get_current_buf() })
+        end,
     })
 end
 
 return {
     {
         "romgrk/barbar.nvim",
-        version = "^1.0.0",
+        version = false, -- the Neovim 0.13 fix is on master, not in a release yet
         event = { "BufReadPost", "BufNewFile" },
         dependencies = { "lewis6991/gitsigns.nvim", "nvim-tree/nvim-web-devicons" },
         opts = {
