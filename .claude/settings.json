@@ -6,7 +6,6 @@
       "Bash(gh pr *)",
       "Bash(gh issue *)",
       "Bash(git switch *)",
-      "Bash(git checkout *)",
       "Bash(rex *)",
       "Bash(xcrun simctl *)"
     ],
@@ -18,6 +17,7 @@
       "Bash(git push * +*)",
       "Bash(git reset *--hard*)",
       "Bash(git clean *)",
+      "Bash(git checkout *-- *)",
       "Bash(gh pr merge *)",
       "Read(**/.env)",
       "Read(**/.env.local)",
