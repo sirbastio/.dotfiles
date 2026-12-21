@@ -42,11 +42,10 @@ The steps of `SKILL.md` in order, and the source of each idea.
 | | Structure only: move every caller and delete the old way | poteto: `principle-migrate-callers-then-delete-legacy-apis` |
 | | Structure only: after a rename, search strings and docs for the old name | poteto: "Refactoring" playbook |
 | 5. Record | Write the plan's "To record" items in the same change | Phillipe. Matt: `grill-with-docs` |
-| 6. Check | Read the whole diff once and take out what shouldn't ship | poteto: `deslop`, in the `cursor-team-kit` plugin of `cursor/plugins` |
+| 6. Read the diff | Read the whole diff once and take out what shouldn't ship | poteto: `deslop`, in the `cursor-team-kit` plugin of `cursor/plugins` |
 | | Comments the Code section doesn't allow come out in this read | poteto: `no-comments`, `deslop` ("extra comments"). Loose: hers is a fresh agent on every change. Here the builder does it, so a small change that skips step 7 is still covered |
 | | Look for a bar that got lower: skipped or deleted tests, removed assertions, new suppressions, stubs, empty catches | Addy: `constraint-driven-development` ("Guard the bar itself"). His also watches a thresholds file, which these skills don't have |
 | | Once for the branch, not once per commit | poteto: `deslop`. Phillipe asked for the loop to be faster |
-| | Run the project's full checks | Matt: `implement`. Phillipe |
 | 7. Review the code | Have the code reviewed before the pull request, and fix what is found | Matt: `implement` (ends with `code-review`). Phillipe: global rule to run `/code-review` and fix before handing over. Review is optional, so it can't wait for Review |
 | | Fresh sub-agents, one question each | Matt: `code-review` (two parallel sub-agents) |
 | | Bugs: try to break the change | poteto: `interrogate` ("Break this change"). Loose: hers is a panel of different models, this is one sub-agent |
@@ -62,8 +61,10 @@ The steps of `SKILL.md` in order, and the source of each idea.
 | | Skip what the project's tooling already enforces | Matt: `code-review` |
 | | One finding per pattern, and only what the change introduced | Anthropic: "Our PRs doubled every 45 days" (the reviewer comments on the pattern, not every instance, and skips pre-existing issues). Phillipe agreed |
 | | No findings is a valid result | poteto: `interrogate` |
-| | On a small change, skip the review | Claude. Phillipe: small tasks aren't forced through every stage, and his global rule names logic, data and server changes only |
-| 8. Hand on | Go on to Verify, which opens the pull request and tells the user the outcome | Phillipe |
+| | On a small change, skip the review. Small is Scope's test: one or two files and one sensible approach | Claude. Phillipe: small tasks aren't forced through every stage, and his global rule names logic, data and server changes only |
+| 8. Check and hand on | Run the project's full checks | Matt: `implement`. Phillipe |
+| | Once, after the review, so its fixes are checked too | Claude |
+| | Go on to Verify, which opens the pull request and tells the user the outcome | Phillipe |
 | While building | Keep going, and stop only when blocked or for what can't be undone | Phillipe. poteto: `poteto-mode` ("Autonomy") |
 | | Make the decisions that can be undone and list them | Phillipe. poteto: `worker.md` |
 | | A bug or missing feature found on the way is a follow-up | poteto: "Refactoring" playbook, where it covers refactors only. Claude stretched it to all work |

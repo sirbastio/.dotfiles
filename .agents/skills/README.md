@@ -63,7 +63,7 @@ flowchart TD
 | `scope` | `agent-plan`, or you, when you only want a task talked through | Restates the goal, traces the code, and asks you in rounds until nothing is assumed | Back to `agent-plan`, or straight to building when the change is small and obvious |
 | `agent-diagnose` | A bug whose cause isn't known | Builds one command that fails on the bug, shrinks it, and tests possible causes until one is proven. Fixes nothing | `agent-build` with the diagnosis as its plan, or `agent-plan` when the fix needs a decision |
 | `split` | A confirmed plan | Cuts it into thin slices, one issue each, with what each waits on | `agent-build`, once per issue |
-| `agent-build` | A plan, an issue or a diagnosis | Builds one tested unit at a time, reads the whole diff, runs the project's checks, and has the code reviewed | `agent-verify` |
+| `agent-build` | A plan, an issue or a diagnosis | Builds one tested unit at a time, reads the whole diff, has the code reviewed, and runs the project's checks | `agent-verify` |
 | `agent-verify` | A built change | Runs each acceptance check on the real thing, and goes back to building when one fails. Once the pull request is open, watches it: fixes failing checks and conflicts, and makes the changes your comments ask for | A pull request with the evidence, the checks it couldn't run, and the risk |
 | `agent-review` | An open pull request, in a session that didn't build it | Runs the checks Verify couldn't, looks past the list, and fixes a small slip or sends a wrong approach back | A verdict. You merge |
 | `verify-setup` | A project with no written way to verify it | Writes a `verify-<project>` skill and a feature map, then proves them once | Every later `agent-verify` in that project |

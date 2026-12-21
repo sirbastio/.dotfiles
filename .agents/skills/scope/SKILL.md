@@ -19,7 +19,7 @@ Facts are yours to find. Decisions are the user's.
 - Weigh each past decision the change touches:
   - Say why it was made, and whether that reason still holds for this task.
   - Where it no longer holds, put changing it to the user in step 6, with your recommendation.
-- Send each lookup to a sub-agent with a fresh context, and keep only its findings, so this conversation stays for the decisions.
+- Do a quick lookup yourself. Send a broad search to a sub-agent with a fresh context, and keep only its findings, so this conversation stays for the decisions.
 
 ## 3. Small and obvious: stop here
 

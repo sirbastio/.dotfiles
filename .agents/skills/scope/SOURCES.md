@@ -14,7 +14,7 @@ The steps of `SKILL.md` in order, and the source of each idea.
 | | Say so if the task isn't worth doing | poteto: `poteto-mode` ("No is an acceptable answer") |
 | 2. Trace what the change touches | Trace the code and why it is that way | poteto: "Feature" playbook, `how`, `why`. Matt: `to-spec` |
 | | Weigh whether each past decision still holds | Phillipe. Wording follows poteto: `why` |
-| | Do each lookup in a separate agent | Matt: `grilling` |
+| | Do a broad search in a separate agent, and a quick lookup yourself | Matt: `grilling`. Loose: his sends every lookup. Claude kept it to broad searches, since Reflect counts a sub-agent for a one-line lookup as waste |
 | 3. Small and obvious: stop here | One or two files and one sensible approach: say so and stop | poteto: "Multi-phase plan" playbook |
 | 4. Settle by running where possible | Run something instead of asking | poteto: "Prototype" playbook, `sharpen` |
 | | The throwaway lives in a scratch folder outside the project | Claude |

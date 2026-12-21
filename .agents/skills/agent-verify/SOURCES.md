@@ -24,7 +24,7 @@ The steps of `SKILL.md` in order, and the source of each idea.
 | | No project verify skill: say so at the end and name the set-up skill | Claude. It doesn't run set-up itself, so the build keeps moving |
 | 3. Pick the checker | A fresh sub-agent that didn't build it | poteto: "Shipping" playbook ("an author checks what it meant to build"). Loose: hers is one cloud agent per pull request at merge time |
 | | It gets the checks and nothing of how the change was built | Claude |
-| | The builder checks a small change | Claude. Phillipe: small tasks aren't forced through every stage |
+| | The builder checks a small change. Small is Scope's test: one or two files and one sensible approach | Claude. Phillipe: small tasks aren't forced through every stage |
 | | A check that can't run here is reported as not run | Phillipe: `pr-handover` (Author) |
 | 4. Run each check | Match the check to the change | poteto: guide 06 |
 | | The path a user takes, never an internal shortcut | poteto: `create-verification-skill` (Evidence) |
@@ -36,7 +36,7 @@ The steps of `SKILL.md` in order, and the source of each idea.
 | 5. Judge each one | Held, failed or not run here | poteto: guide 06 ("inconclusive"), `swarm` (PASS, ISSUES, BLOCKED) |
 | | Failed: suspect how you looked before the code | poteto: `principle-prove-it-works` |
 | | If the project's verify skill was wrong, fix it in the same change | poteto: `maintain-verification-skill` ("a doctor failure caused by skill drift is drift: fix it"). Here it happens when a run trips over it, not on a daily pass |
-| | Then fix it and run every check again | Claude |
+| | Then fix it, and rerun that check and any other the fix could affect | Claude, since Opus 5.6 already checks more by default |
 | | After two failed fixes, write down what both assumed and test that | poteto: `principle-attack-the-premise` |
 | | Still failing: stop and report, without a pull request | Matt: `software-factory` ("cap every loop of runs at a few tries before a human"). poteto: "Autonomous run" playbook ("surface a genuine dead end rather than spinning") |
 | | Never weaken a check to make it pass | poteto: `create-verification-skill` ("Never weaken the journey to make it pass"), "Autonomous run" playbook ("never relax the predicate") |

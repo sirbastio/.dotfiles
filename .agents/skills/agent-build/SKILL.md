@@ -65,16 +65,15 @@ For a change of structure only:
 
 - Write the plan's "To record" items into the project's decision record and glossary, where it keeps them, in the same change.
 
-## 6. Check
+## 6. Read the diff
 
 - Read the whole diff against the main branch once.
   - Take out leftovers from earlier attempts, unrelated edits, comments the Code section doesn't allow, and anything that doesn't match the code around it.
   - Look for a bar that got lower: a skipped or deleted test, a removed assertion, a new suppression, a stub or an empty catch.
-- Run the project's full checks and fix what they find.
 
 ## 7. Review the code
 
-On a small change, skip this step.
+On a small change, skip this step. Small means one or two files and only one sensible approach.
 
 - Give the diff to fresh sub-agents, one question each. The session that built the change doesn't judge it: it sees what it meant to build.
   - **Bugs**: try to break the change.
@@ -88,8 +87,9 @@ On a small change, skip this step.
 - No findings is a valid result.
 - Fix what is found.
 
-## 8. Hand on
+## 8. Check and hand on
 
+- Run the project's full checks once, after the review's fixes, and fix what they find.
 - Follow `../agent-verify/SKILL.md`.
   - It proves the change, opens the pull request and tells the user the outcome.
 

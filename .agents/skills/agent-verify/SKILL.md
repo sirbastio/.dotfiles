@@ -34,7 +34,7 @@ Tests and the project's checks belong to Build. This is proof on the real thing.
 - Give the checks that can run here to a fresh sub-agent.
   - The builder checks what it meant to build, so it doesn't judge its own work.
   - It gets the checks, and nothing of how the change was built.
-  - On a small change, check them yourself.
+  - On a small change (one or two files and only one sensible approach), check them yourself.
 - A check that can't run here goes to step 6 as "not run here".
 
 ## 4. Run each check
@@ -56,7 +56,7 @@ Tests and the project's checks belong to Build. This is proof on the real thing.
 - Each check held, failed or was not run here.
 - When one fails, suspect how you looked before the code.
   - If the project's verify skill was wrong, fix it in the same change.
-  - Then fix it the way `../agent-build/SKILL.md` builds, and run every check again.
+  - Then fix it the way `../agent-build/SKILL.md` builds, and rerun that check and any other the fix could affect.
 - When two fixes for the same check have failed, write down what both assumed and test that before a third.
   - If it still fails, stop and report, without a pull request.
 - Never weaken a check to make it pass.
