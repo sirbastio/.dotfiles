@@ -79,6 +79,8 @@ if OS.mac?
   cask "tailscale-app"
   cask "ticktick"
   cask "antibodysw/tap/wiztree"
+  cask "1password"
+  cask "1password-cli"
 
   # iOS development
   brew "cocoapods"
@@ -88,12 +90,10 @@ if OS.mac?
   brew "mas"
   mas "Goodnotes", id: 1444383602
   mas "Microsoft Excel", id: 462058435
-  mas "Microsoft Outlook", id: 985367838
-  mas "Microsoft Word", id: 462054704
-  mas "OneDrive", id: 823766827
   mas "Windows App", id: 1295203466
   mas "Xcode", id: 497799835
 
   # Fonts
   cask "font-jetbrains-mono-nerd-font"
+  cask "font-inter"
 end

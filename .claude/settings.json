@@ -18,7 +18,6 @@
       "Bash(git reset *--hard*)",
       "Bash(git clean *)",
       "Bash(git checkout *-- *)",
-      "Bash(gh pr merge *)",
       "Read(**/.env)",
       "Read(**/.env.local)",
       "Read(**/.env.*.local)",
@@ -42,6 +41,12 @@
       "source": {
         "source": "git",
         "url": "https://github.com/sirbastio/.dotfiles.git"
+      }
+    },
+    "1password": {
+      "source": {
+        "source": "github",
+        "repo": "1Password/1password-claude-plugin"
       }
     }
   },
