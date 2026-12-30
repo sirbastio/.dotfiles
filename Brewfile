@@ -75,7 +75,6 @@ if OS.mac?
   cask "hermes-desktop"
   cask "notion"
   cask "obsidian"
-  cask "raycast"
   cask "rex-app"
   cask "spotify"
   cask "t3-code@nightly"
