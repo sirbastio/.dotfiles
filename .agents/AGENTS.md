@@ -4,7 +4,6 @@ Skills and a project's own rules override these defaults.
 
 ## Git
 
-- Commit only when asked, and only your own changes; leave existing uncommitted changes alone.
 - Push and open draft PRs without asking.
 - Create or switch branches only when starting new work; ask otherwise.
 - Delete local merged branches freely; ask before deleting unmerged or remote ones.
