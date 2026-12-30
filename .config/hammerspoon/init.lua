@@ -190,6 +190,55 @@ directionAppWatcher = hs.application.watcher.new(function(_, event, app)
 end):start()
 updateDirectionHotkeys(hs.application.frontmostApplication())
 
+-- Alt+h/j/k/l snap the focused window to that edge; Alt+i centers it at full
+-- height. Repeating a key cycles the size; another key or window starts over.
+-- Alt+m maximizes without entering macOS full screen.
+-- Alt+u swaps the window between its current and previous frames (undo/redo).
+local snapSizes = { 1/2, 2/3, 1/3 }
+local snapRects = {
+    left = function(size) return { x = 0, y = 0, w = size, h = 1 } end,
+    down = function(size) return { x = 0, y = 1 - size, w = 1, h = size } end,
+    up = function(size) return { x = 0, y = 0, w = 1, h = size } end,
+    right = function(size) return { x = 1 - size, y = 0, w = size, h = 1 } end,
+    center = function(size) return { x = (1 - size) / 2, y = 0, w = size, h = 1 } end,
+    maximized = function() return { x = 0, y = 0, w = 1, h = 1 } end,
+}
+local lastSnap = {}
+local previousFrames = {} -- window ID -> frame before its last change here
+
+local function snapWindow(position)
+    local win = hs.window.focusedWindow()
+    if not win or not win:isStandard() then return end
+
+    local id, step = win:id(), 1
+    if lastSnap.id == id and lastSnap.position == position then
+        step = lastSnap.step % #snapSizes + 1
+    end
+    lastSnap = { id = id, position = position, step = step }
+    local before = win:frame()
+    -- true keeps the window on screen if its app enforces a minimum size;
+    -- 0 skips the animation.
+    win:move(snapRects[position](snapSizes[step]), nil, true, 0)
+    -- A snap that changed nothing shouldn't replace the frame to go back to.
+    if win:frame() ~= before then previousFrames[id] = before end
+end
+
+local function togglePreviousFrame()
+    local win = hs.window.focusedWindow()
+    local previous = win and previousFrames[win:id()]
+    if not previous then return end
+    previousFrames[win:id()] = win:frame()
+    lastSnap = {}
+    win:setFrame(previous, 0)
+end
+
+for key, direction in pairs(directionKeys) do
+    hs.hotkey.bind({"alt"}, key, function() snapWindow(direction) end)
+end
+hs.hotkey.bind({"alt"}, "i", function() snapWindow("center") end)
+hs.hotkey.bind({"alt"}, "m", function() snapWindow("maximized") end)
+hs.hotkey.bind({"alt"}, "u", togglePreviousFrame)
+
 -- Global entry point for the `hs` CLI, which talks to Hammerspoon over IPC
 -- (faster than routing a hammerspoon:// URL through `open`).
 require("hs.ipc")
