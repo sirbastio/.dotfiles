@@ -39,6 +39,7 @@ brew "agent-browser"
 cask "claude-code"
 cask "codex"
 cask "antigravity-cli"
+brew "hf" # Hugging Face downloads
 brew "ollama"
 brew "pi-coding-agent"
 
